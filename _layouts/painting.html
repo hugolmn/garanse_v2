@@ -17,14 +17,26 @@ layout: default
   <div class="painting-fiche">
     <blockquote class="quote">« {{ page.title }} »</blockquote>
     {% if page.title_author %}<p class="quote-author">— {{ page.title_author }}</p>{% endif %}
-    <p class="meta">
-      {{ page.technique | default: "Huile sur toile" }} ·
-      {% if round %}{{ page.dimensions }} cm{% else %}{{ page.dimensions | replace: "x", "×" }} cm{% endif %}
-      {% if page.price and page.price > 0 %} · {% if page.price >= 1000 %}{{ page.price | divided_by: 1000 }} {{ page.price | modulo: 1000 | prepend: "00" | slice: -3, 3 }} €{% else %}{{ page.price }} €{% endif %}{% else %} · <span class="status-sold">Vendue</span>{% endif %}
-    </p>
+    <dl class="fiche-rows">
+      <div><dt>Technique</dt><dd>{{ page.technique | default: "Huile sur toile" }}</dd></div>
+      <div><dt>Dimensions</dt><dd>{% if round %}{{ page.dimensions }} cm{% else %}{{ page.dimensions | replace: "x", "×" }} cm{% endif %}</dd></div>
+      {% if page.price and page.price > 0 %}<div><dt>Prix</dt><dd>{% if page.price >= 1000 %}{{ page.price | divided_by: 1000 }} {{ page.price | modulo: 1000 | prepend: "00" | slice: -3, 3 }} €{% else %}{{ page.price }} €{% endif %}</dd></div>{% endif %}
+      <div><dt>Statut</dt><dd>{% if page.price and page.price > 0 %}Disponible{% else %}Vendue{% endif %}</dd></div>
+      <div><dt>Date</dt><dd>{{ page.date | date: "%d/%m/%Y" }}</dd></div>
+    </dl>
+    {% if page.tags and page.tags.size > 0 %}
+    <p class="colorchips-label">Voir les toiles en</p>
+    <div class="colorchips">
+      {% for tag in page.tags %}<a class="colorchip" href="{{ site.baseurl }}/?couleur={{ tag | downcase | uri_escape }}">{{ tag | capitalize }}</a>{% endfor %}
+    </div>
+    {% endif %}
     {% if page.price and page.price > 0 %}
     <p><a class="cta" href="mailto:{{ site.email }}?subject={{ "Renseignement — " | append: page.title | uri_escape }}&body={{ "Bonjour,%0A%0AJe me renseigne sur cette toile :%0A" | append: site.url | append: site.baseurl | append: page.url | uri_escape }}">Se renseigner / réserver cette toile</a></p>
     {% endif %}
-    <p><a href="{{ site.baseurl }}/">← Retour à la galerie</a></p>
+    <nav class="painting-nav" aria-label="Toiles précédente et suivante">
+      {% if page.next %}<a href="{{ site.baseurl }}{{ page.next.url }}">← Toile plus récente</a>{% endif %}
+      <a href="{{ site.baseurl }}/">Retour à la galerie</a>
+      {% if page.previous %}<a href="{{ site.baseurl }}{{ page.previous.url }}">Toile plus ancienne →</a>{% endif %}
+    </nav>
   </div>
 </article>
