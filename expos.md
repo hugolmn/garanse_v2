@@ -12,6 +12,10 @@ description: "Expositions de Garanse, de la plus récente à la plus ancienne."
      17/12/2026) et collection _expositions/ (4 expos de 2020). -->
 
 {% assign fragments = site.expos_fragments | sort: "year" | reverse %}
+<nav class="yearnav" aria-label="Expositions par année">
+{% for frag in fragments %}<a href="#{{ frag.year }}">{{ frag.year }}</a>{% endfor %}
+{% if site.expositions.size > 0 %}<a href="#2020">2020</a>{% endif %}
+</nav>
 {% for frag in fragments %}
 <section class="expo-year" id="{{ frag.year }}">
 {{ frag.content }}

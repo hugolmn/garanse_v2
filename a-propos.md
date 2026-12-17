@@ -7,8 +7,6 @@ description: "Garanse, artiste autodidacte : peinture intuitive à l'huile sur t
 
 <!-- Contenu réel repris de a-propos.md (v1) le 17/12/2026. -->
 
-## Inspiration Garanse
-
 Originaire du Sud-Ouest et résidant en Touraine depuis plus de deux
 décennies, Garanse s'illustre par son approche unique de l'art. Ses
 œuvres, ancrées dans un univers principalement abstrait, flirtent
@@ -25,11 +23,11 @@ imaginaire ressourçant. Cette démarche artistique ne se limite pas à
 l'esthétique ; elle incite également à la réflexion sur la vie et ses
 multiples facettes.
 
-« Ma peinture répond toujours à un besoin d'exprimer sur une toile
-mon inconscient sans jamais avoir une idée précise de ce que je vais
-peindre lorsque je pose mon premier coup de pinceau. Je peins
-toujours vite, et tiens à finir ma toile d'une seule traite. Ainsi,
-l'émotion exprimée sur l'instant reste intacte et spontanée. »
+> « Ma peinture répond toujours à un besoin d'exprimer sur une toile
+> mon inconscient sans jamais avoir une idée précise de ce que je vais
+> peindre lorsque je pose mon premier coup de pinceau. Je peins
+> toujours vite, et tiens à finir ma toile d'une seule traite. Ainsi,
+> l'émotion exprimée sur l'instant reste intacte et spontanée. »
 
 Au travers des toiles de Garanse, l'art devient une expérience à la
 fois sensorielle et introspective.

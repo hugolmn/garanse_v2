@@ -80,7 +80,16 @@ if [ -d "$SRC/expos" ]; then
     if [ "$APPLY" = 1 ]; then
       mkdir -p "$DEST/_expos_fragments"
       { printf -- '---\nyear: %s\ntitle: "Expositions %s"\n---\n' "$year" "$year"
-        awk 'BEGIN{fm=0} /^---[[:space:]]*$/{fm++; next} fm>=2{print}' "$f"
+        awk 'BEGIN{fm=0} /^---[[:space:]]*$/{fm++; next} fm>=2{print}' "$f" | python3 -c '
+import re, sys
+months = "JANVIER|FEVRIER|FÉVRIER|MARS|AVRIL|MAI|JUIN|JUILLET|AOUT|AOÛT|SEPTEMBRE|OCTOBRE|NOVEMBRE|DECEMBRE|DÉCEMBRE"
+for line in sys.stdin:
+    clean = line.replace("\u200b", "").strip()
+    if re.fullmatch(months, clean):
+        print("\n### " + clean.capitalize() + "\n")
+    else:
+        print(line, end="")
+'
       } > "$DEST/_expos_fragments/$year.md"
     fi
   done

@@ -9,8 +9,6 @@ description: "Atelier de lâcher-prise de Garanse à Cangey : peinture intuitive
      tarifs 55 € solo / 50 € duo confirmés. Photo DSC_1099 de la v1
      non reprise (image hors synchro fullsize) — à rajouter si voulu. -->
 
-## Atelier de lâcher-prise chez Garanse
-
 Vous avez envie de vivre une nouvelle expérience ? D'exprimer vos
 émotions en couleur ? De prendre du temps pour vous ?
 
@@ -23,15 +21,11 @@ figurative et qui souhaitent tenter l'expérience de la peinture
 intuitive. Alors laissez-vous tenter par l'aventure ! Vous serez
 agréablement surpris·es par les bienfaits de cette pratique !
 
-### Durée de l'atelier
-
-- 2 heures
-
-### Tarifs
-
-- 55 €/personne en individuel
-- 50 €/personne en duo
-- Possibilité d'offrir des bons **« Atelier Cadeau »**
+<div class="facts">
+  <div class="fact"><b>2 heures</b><span>Durée de l'atelier, matériel fourni sur place.</span></div>
+  <div class="fact"><b>55 €</b><span>Par personne, en individuel.</span></div>
+  <div class="fact"><b>50 €</b><span>Par personne, en duo. Bons « Atelier Cadeau » disponibles.</span></div>
+</div>
 
 ### Lieux
 

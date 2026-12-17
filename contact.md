@@ -9,10 +9,24 @@ description: "Contacter Garanse : atelier à Cangey, email et Instagram."
      synchronisation depuis contact.md de la v1. Pas de backend :
      contact par email uniquement. -->
 
-- **Atelier** : 21 rue de Monteaux, 37530 Cangey
-- **Email** : [{{ site.email }}](mailto:{{ site.email }})
-- **Téléphone** : 06 63 77 80 84
-- **Instagram** : [@{{ site.instagram }}](https://www.instagram.com/{{ site.instagram }}/)
+<div class="contact-grid">
+  <div class="contact-card">
+    <h3>Atelier</h3>
+    <p>21 rue de Monteaux<br>37530 Cangey<br><span class="meta">À 10 min d'Amboise, visite sur rendez-vous.</span></p>
+  </div>
+  <div class="contact-card">
+    <h3>Email</h3>
+    <p><a class="biglink" href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+  </div>
+  <div class="contact-card">
+    <h3>Téléphone</h3>
+    <p><a class="biglink" href="tel:+33663778084">06 63 77 80 84</a></p>
+  </div>
+  <div class="contact-card">
+    <h3>Instagram</h3>
+    <p><a class="biglink" href="https://www.instagram.com/{{ site.instagram }}/">@{{ site.instagram }}</a></p>
+  </div>
+</div>
 
 Pour vous renseigner sur une toile, le plus simple est le bouton
 « Se renseigner / réserver » sur la fiche de la toile : l'email part
