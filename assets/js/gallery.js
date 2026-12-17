@@ -531,6 +531,15 @@
   });
   $("viewer-prev").addEventListener("click", function () { stepViewer(-1); });
   $("viewer-next").addEventListener("click", function () { stepViewer(1); });
+  // Garder les filtres actifs : les liens toile emportent la query courante.
+  grid.addEventListener("click", function (event) {
+    var link = event.target.closest("[data-open-artwork]");
+    if (!link) return;
+    var params = new URLSearchParams(location.search);
+    params.delete("direction");
+    var qs = params.toString();
+    if (qs) link.href = link.pathname + "?" + qs;
+  });
   document.addEventListener("keydown", function (event) {
     if (!viewer.hidden && event.key === "Tab") {
       var focusables = viewer.querySelectorAll(

@@ -8,6 +8,11 @@
   var base = location.pathname.replace(/\/\d{4}\/\d{2}\/\d{2}\/[^/]+\/?$/, "");
   var EMAIL = "annegaranse@gmail.com";
   img.style.cursor = "zoom-in";
+  if (location.search) {
+    document.querySelectorAll(".painting-nav a, .colorchip").forEach(function (a) {
+      if (a.pathname !== location.pathname && !a.search) a.href += location.search;
+    });
+  }
   img.title = "Agrandir";
 
   function esc(s) {
@@ -17,6 +22,41 @@
   }
   function fmtPrice(n) { return n == null ? "" : n.toLocaleString("fr-FR") + " €"; }
 
+
+  // Même logique de filtres/tri/recherche que la galerie, depuis la query.
+  function applyContext(all) {
+    var p = new URLSearchParams(location.search);
+    function list(name) {
+      var v = p.get(name);
+      return v ? v.split(",").filter(Boolean) : [];
+    }
+    var dispo = list("dispo"), couleur = list("couleur"),
+        format = list("format"), prix = list("prix"), q = p.get("q") || "";
+    var terms = q.toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(Boolean);
+    var items = all.filter(function (item) {
+      if (dispo.length && !dispo.includes(item.status)) return false;
+      if (couleur.length && !item.colors.some(function (c) {
+        return couleur.includes(c); })) return false;
+      if (format.length) {
+        var formats = [item.sizeBucket, item.orientation].filter(Boolean);
+        if (!formats.some(function (v) { return format.includes(v); })) return false;
+      }
+      if (prix.length && !prix.includes(item.priceBucket)) return false;
+      if (terms.length && !terms.every(function (t) {
+        return (item.searchText || "").includes(t); })) return false;
+      return true;
+    });
+    var tri = p.get("tri");
+    if (tri === "ancien") items.reverse();
+    if (tri === "prix-asc") items.sort(function (a, b) {
+      return (a.priceEur || Infinity) - (b.priceEur || Infinity); });
+    if (tri === "prix-desc") items.sort(function (a, b) {
+      return (b.priceEur || -1) - (a.priceEur || -1); });
+    // La toile courante doit toujours être dans le viewer.
+    if (!items.some(function (i) { return i.url === location.pathname; })) return all;
+    return items;
+  }
   img.addEventListener("click", function () {
     var css = document.createElement("link");
     css.rel = "stylesheet";
@@ -27,7 +67,7 @@
       fetch(base + "/assets/data/artworks.json").then(function (r) { return r.json(); })
     ]).then(function (results) {
       var PhotoSwipe = results[0].default;
-      var items = results[1].items;
+      var items = applyContext(results[1].items);
       var index = items.findIndex(function (i) { return i.url === location.pathname; });
       if (index < 0) index = 0;
       var startUrl = location.pathname;
@@ -80,12 +120,12 @@
       });
       pswp.on("change", function () {
         var item = items[pswp.currIndex];
-        if (item) history.replaceState({ viewer: pswp.currIndex }, "", item.url);
+        if (item) history.replaceState({ viewer: pswp.currIndex }, "", item.url + location.search);
       });
       pswp.on("close", function () {
         var item = items[pswp.currIndex];
-        if (item && item.url !== startUrl) location.href = item.url;
-        else history.replaceState(null, "", startUrl);
+        if (item && item.url !== startUrl) location.href = item.url + location.search;
+        else history.replaceState(null, "", startUrl + location.search);
       });
       pswp.init();
     }).catch(function () { /* CDN injoignable : la page toile reste */ });
