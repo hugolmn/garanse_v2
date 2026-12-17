@@ -1,9 +1,17 @@
 {% assign post = include.post %}
 {% assign stem = post.image | split: '.' | first | downcase %}
 {% assign round = false %}{% assign dims = post.dimensions | strip %}{% if dims contains "Rond" or dims contains "Diam" or dims contains "diam" %}{% assign round = true %}{% endif %}{% assign d0 = dims | slice: 0 %}{% assign d1 = dims | slice: 1 %}{% if d0 == "O" and d1 >= "0" and d1 <= "9" %}{% assign round = true %}{% endif %}
+{% assign parts = dims | split: "x" %}{% assign cw = parts[0] | strip | plus: 0 %}{% assign ch = parts[1] | strip | plus: 0 %}{% if round or cw == 0 %}{% assign cw = 100 %}{% assign ch = 100 %}{% endif %}
 <article class="card">
   <a class="card-link" href="{{ site.baseurl }}{{ post.url }}" data-open-artwork="{{ post.slug }}">
     <span class="card-frame">
+      <picture>
+        <source type="image/webp"
+                srcset="{{ site.baseurl }}/assets/images/240/{{ stem }}.webp 240w,
+                        {{ site.baseurl }}/assets/images/360/{{ stem }}.webp 360w,
+                        {{ site.baseurl }}/assets/images/480/{{ stem }}.webp 480w,
+                        {{ site.baseurl }}/assets/images/720/{{ stem }}.webp 720w"
+                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw">
       <img class="card-img{% if round %} is-round{% endif %}"
            src="{{ site.baseurl }}/assets/images/480/{{ stem }}.jpg"
            srcset="{{ site.baseurl }}/assets/images/240/{{ stem }}.jpg 240w,
@@ -11,8 +19,10 @@
                    {{ site.baseurl }}/assets/images/480/{{ stem }}.jpg 480w,
                    {{ site.baseurl }}/assets/images/720/{{ stem }}.jpg 720w"
            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           width="{{ cw | times: 10 }}" height="{{ ch | times: 10 }}"
            alt="Peinture {{ post.technique | default: "Huile sur toile" | downcase }}, {{ post.dimensions }} cm"
            {% if include.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+      </picture>
     </span>
     <span class="card-caption">
       <span class="quote">« {{ post.title }} »</span>

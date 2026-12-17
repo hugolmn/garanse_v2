@@ -44,9 +44,10 @@ def main() -> int:
         stem = original.stem.lower()  # URLs are lowercased
         for size in sizes:
             out = dest / str(size) / f"{stem}.jpg"
+            webp = dest / str(size) / f"{stem}.webp"
             # Existence only: CI restores sizes from cache, whose mtimes
             # predate the fresh checkout. Delete a size to regenerate it.
-            if out.is_file():
+            if out.is_file() and webp.is_file():
                 skipped += 1
                 continue
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -55,8 +56,11 @@ def main() -> int:
                 if img.width > size:
                     height = round(img.height * size / img.width)
                     img = img.resize((size, height), Image.LANCZOS)
-                img.save(out, "JPEG", quality=args.quality, optimize=True,
-                         progressive=True)
+                if not out.is_file():
+                    img.save(out, "JPEG", quality=args.quality, optimize=True,
+                             progressive=True)
+                if not webp.is_file():
+                    img.save(webp, "WEBP", quality=80, method=4)
             made += 1
     print(f"Images : {made} générée(s), {skipped} déjà à jour "
           f"({src} -> {dest}, tailles {sizes})")

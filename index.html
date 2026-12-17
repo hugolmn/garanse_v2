@@ -45,7 +45,7 @@ description: "Galerie des peintures à l'huile sur toile de Garanse : filtrer pa
 <section id="results">
   <div class="grid" id="gallery-grid">
     {% for post in site.posts limit: 16 %}
-      {% include artwork-card.html post=post eager=forloop.first %}
+      {% if forloop.index <= 4 %}{% include artwork-card.html post=post eager=true %}{% else %}{% include artwork-card.html post=post %}{% endif %}
     {% endfor %}
   </div>
   <p class="empty-state" id="empty-state" hidden>Aucune toile ne correspond à ces critères.
