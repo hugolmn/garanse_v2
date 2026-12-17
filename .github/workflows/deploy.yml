@@ -1,0 +1,110 @@
+name: Build et déploiement /v2
+
+# Source : hugolmn/garanse_v2 (templates/CSS/JS/scripts uniquement).
+# Le contenu réel (posts, expos, images fullsize) est récupéré au build
+# depuis le repo public hugolmn/garanse (v1) : l'artiste continue son
+# workflow habituel, la v2 est toujours à jour, aucun binaire dans ce
+# repo. Le build est déployé UNIQUEMENT dans le sous-dossier v2/ de
+# Garanse/garanse.github.io. Aucun commit retour dans la source.
+#
+# Déploiement : seulement si le secret DEPLOY_TOKEN est présent (token
+# fine-grained limité en écriture au seul repo Garanse/garanse.github.io,
+# créé et collé par Hugo dans GitHub : Settings > Secrets and variables
+# > Actions). Sans secret, le workflow build et valide, sans déployer.
+# Prérequis fait le 17/12/2026 : pipeline Azure v1 patché pour préserver
+# v2/ (commit 610bea27 sur hugolmn/garanse).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Récupère les nouvelles toiles poussées sur la v1 sans push v2.
+  schedule:
+    - cron: "17 5 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-v2
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+    steps:
+      - name: Checkout source v2
+        uses: actions/checkout@v4
+
+      - name: Checkout contenu v1 (public, lecture seule)
+        uses: actions/checkout@v4
+        with:
+          repository: hugolmn/garanse
+          ref: master
+          path: _v1
+          fetch-depth: 1
+
+      - name: Synchroniser le contenu réel
+        run: |
+          ./scripts/sync_content.sh _v1 --apply --replace
+          rm -rf _v1
+          echo "Posts synchronisés : $(ls _posts | wc -l)"
+
+      - name: Ruby + Jekyll
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build Jekyll (baseurl /v2, noindex)
+        run: bundle exec jekyll build
+
+      - name: Déclinaisons d'images dans le site construit
+        run: |
+          python3 -m pip install --quiet Pillow
+          python3 scripts/generate_images.py \
+            --src assets/images/fullsize \
+            --dest _site/assets/images
+
+      - name: Valider le build
+        run: |
+          test -f _site/index.html
+          python3 - <<'EOF'
+          import json
+          d = json.load(open("_site/assets/data/artworks.json"))
+          print("artworks.json :", d["total"], "toiles")
+          assert d["total"] >= 500, d["total"]
+          EOF
+          grep -q 'noindex' _site/index.html
+          echo "Build OK."
+
+      - name: Checkout du repo de sortie
+        if: env.DEPLOY_TOKEN != ''
+        uses: actions/checkout@v4
+        with:
+          repository: Garanse/garanse.github.io
+          token: ${{ secrets.DEPLOY_TOKEN }}
+          path: _deploy
+
+      - name: Déployer dans v2/ uniquement
+        if: env.DEPLOY_TOKEN != ''
+        run: |
+          mkdir -p _deploy/v2
+          rsync -a --delete _site/ _deploy/v2/
+          cd _deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v2
+          if git diff --cached --quiet; then
+            echo "Aucun changement dans v2/."
+          else
+            git commit -m "Déploiement v2 depuis garanse_v2 (${GITHUB_SHA::7})"
+            git push
+          fi
+
+      - name: Déploiement sauté (pas de secret)
+        if: env.DEPLOY_TOKEN == ''
+        run: |
+          echo "Secret DEPLOY_TOKEN absent : build validé, déploiement sauté."
