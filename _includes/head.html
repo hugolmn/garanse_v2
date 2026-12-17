@@ -10,6 +10,9 @@
 <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url }}">
 {% if page.image %}{% assign stem = page.image | split: '.' | first | downcase %}<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/images/720/{{ stem }}.jpg">{% endif %}
 <meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Karla:wght@400;500;700&family=Libre+Baskerville:ital@0;1&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css">
 <script>
 /* Direction visuelle : appliquée avant le premier rendu (pas de flash).

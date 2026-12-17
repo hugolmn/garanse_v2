@@ -17,10 +17,7 @@ description: "Galerie des peintures à l'huile sur toile de Garanse : filtrer pa
     Filtres<span id="filters-count"></span>
   </button>
   <div class="filters-desktop" id="filters-desktop" aria-label="Filtres"></div>
-  <div class="view-toggle" role="group" aria-label="Mode d'affichage">
-    <button type="button" id="view-grid" aria-pressed="true">Grille</button>
-    <button type="button" id="view-slideshow" aria-pressed="false">Diaporama</button>
-  </div>
+  <p class="counter" id="counter" aria-live="polite"></p>
 </div>
 
 <div class="filters-sheet" id="filters-sheet" hidden>
@@ -37,8 +34,6 @@ description: "Galerie des peintures à l'huile sur toile de Garanse : filtrer pa
     </div>
   </div>
 </div>
-
-<p class="counter" id="counter" aria-live="polite"></p>
 
 <section id="results">
   <div class="grid" id="gallery-grid">
@@ -57,25 +52,16 @@ description: "Galerie des peintures à l'huile sur toile de Garanse : filtrer pa
   </noscript>
 </section>
 
-<section id="slideshow" class="slideshow" hidden aria-label="Diaporama">
-  <div class="slideshow-stage" data-swipe>
-    <img id="slideshow-img" alt="">
-  </div>
-  <div class="slideshow-fiche" id="slideshow-fiche"></div>
-  <div class="slideshow-controls">
-    <button type="button" id="slideshow-prev" aria-label="Toile précédente">←</button>
-    <span id="slideshow-counter" aria-live="polite"></span>
-    <button type="button" id="slideshow-next" aria-label="Toile suivante">→</button>
-  </div>
-</section>
 
 <div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-label="Toile en plein écran">
-  <button type="button" id="viewer-close" class="viewer-close" aria-label="Fermer">✕</button>
-  <button type="button" id="viewer-prev" class="viewer-nav prev" aria-label="Toile précédente">←</button>
-  <div class="viewer-stage" data-swipe>
-    <img id="viewer-img" alt="">
+  <div class="viewer-top">
+    <span id="viewer-counter" aria-live="polite"></span>
+    <button type="button" id="viewer-close" aria-label="Fermer">✕ Fermer</button>
   </div>
-  <div class="viewer-fiche" id="viewer-fiche"></div>
+  <div class="viewer-viewport">
+    <div class="viewer-track" id="viewer-track"></div>
+  </div>
+  <button type="button" id="viewer-prev" class="viewer-nav prev" aria-label="Toile précédente">←</button>
   <button type="button" id="viewer-next" class="viewer-nav next" aria-label="Toile suivante">→</button>
 </div>
 
