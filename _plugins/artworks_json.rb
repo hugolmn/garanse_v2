@@ -221,7 +221,7 @@ module Garanse
         "items" => items
       }
 
-      page = Jekyll::PageWithoutFile.new(site, site.source, "assets/data", "artworks.json")
+      page = Jekyll::PageWithoutAFile.new(site, site.source, "assets/data", "artworks.json")
       page.content = JSON.generate(payload) # minifié
       page.data["layout"] = nil
       page.data["sitemap"] = false
