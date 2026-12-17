@@ -71,8 +71,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: _site/assets/images
-          key: image-sizes-${{ hashFiles('assets/images/fullsize/**') }}
+          key: image-sizes-webp-${{ hashFiles('assets/images/fullsize/**') }}
           restore-keys: |
+            image-sizes-webp-
             image-sizes-
 
       - name: Generate image sizes into the built site
