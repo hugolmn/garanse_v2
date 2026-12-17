@@ -26,6 +26,7 @@ description: "Expositions de Garanse, de la plus récente à la plus ancienne."
 
 {% assign expos = site.expositions | sort: "date" | reverse %}
 {% if expos.size > 0 %}
+<details class="expo-past"><summary>Expositions 2020</summary>
 <h2 id="2020">2020</h2>
 {% for expo in expos %}
 <article class="expo">
@@ -34,6 +35,7 @@ description: "Expositions de Garanse, de la plus récente à la plus ancienne."
   {{ expo.content }}
 </article>
 {% endfor %}
+</details>
 {% endif %}
 {% if fragments.size == 0 and expos.size == 0 %}
 <p>Les prochaines expositions seront annoncées ici.</p>
