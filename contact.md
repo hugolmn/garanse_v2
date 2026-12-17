@@ -16,7 +16,7 @@ description: "Contacter Garanse : atelier à Cangey, email et Instagram."
   </div>
   <div class="contact-card">
     <h3>Email</h3>
-    <p><a class="biglink" href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    <p><a class="biglink" href="mailto:{{ site.email }}?subject=Renseignement%20—%20Garanse">{{ site.email }}</a></p>
   </div>
   <div class="contact-card">
     <h3>Téléphone</h3>

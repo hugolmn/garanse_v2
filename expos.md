@@ -17,9 +17,11 @@ description: "Expositions de Garanse, de la plus récente à la plus ancienne."
 {% if site.expositions.size > 0 %}<a href="#2020">2020</a>{% endif %}
 </nav>
 {% for frag in fragments %}
+{% if frag.year <= 2023 %}<details class="expo-past"><summary>Expositions {{ frag.year }}</summary>{% endif %}
 <section class="expo-year" id="{{ frag.year }}">
 {{ frag.content }}
 </section>
+{% if frag.year <= 2023 %}</details>{% endif %}
 {% endfor %}
 
 {% assign expos = site.expositions | sort: "date" | reverse %}
