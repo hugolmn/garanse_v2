@@ -41,10 +41,12 @@ def main() -> int:
     for original in sorted(src.iterdir()):
         if original.suffix.lower() not in EXTS or not original.is_file():
             continue
-        stem = original.stem
+        stem = original.stem.lower()  # URLs are lowercased
         for size in sizes:
             out = dest / str(size) / f"{stem}.jpg"
-            if out.is_file() and out.stat().st_mtime >= original.stat().st_mtime:
+            # Existence only: CI restores sizes from cache, whose mtimes
+            # predate the fresh checkout. Delete a size to regenerate it.
+            if out.is_file():
                 skipped += 1
                 continue
             out.parent.mkdir(parents=True, exist_ok=True)
