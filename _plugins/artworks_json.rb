@@ -194,6 +194,8 @@ module Garanse
           "status" => status,
           "colors" => colors,
           "image" => stem,
+          "pxW" => px && px[0],
+          "pxH" => px && px[1],
           "images" => images,
           "alt" => "Peinture #{(data['technique'] || 'à l’huile sur toile').to_s.downcase}, " \
                    "#{dim_label}#{colors.empty? ? '' : ", tons #{colors.join(' et ')}"}"
