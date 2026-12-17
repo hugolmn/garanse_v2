@@ -26,6 +26,5 @@ layout: default
     <p><a class="cta" href="mailto:{{ site.email }}?subject={{ "Renseignement — " | append: page.title | uri_escape }}&body={{ "Bonjour,%0A%0AJe me renseigne sur cette toile :%0A" | append: site.url | append: site.baseurl | append: page.url | uri_escape }}">Se renseigner / réserver cette toile</a></p>
     {% endif %}
     <p><a href="{{ site.baseurl }}/">← Retour à la galerie</a></p>
-    {{ content }}
   </div>
 </article>
