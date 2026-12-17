@@ -46,6 +46,11 @@ jobs:
           ref: master
           path: _v1
           fetch-depth: 1
+          sparse-checkout: |
+            _posts
+            _expositions
+            expos
+            assets/images/fullsize
 
       - name: Sync real content
         run: |
