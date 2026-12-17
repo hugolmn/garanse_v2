@@ -8,7 +8,7 @@
 <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
 <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
 <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url }}">
-{% if page.image %}{% assign stem = page.image | split: '.' | first %}<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/images/720/{{ stem }}.jpg">{% endif %}
+{% if page.image %}{% assign stem = page.image | split: '.' | first | downcase %}<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/images/720/{{ stem }}.jpg">{% endif %}
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css">
 <script>

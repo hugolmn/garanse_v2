@@ -1,5 +1,5 @@
 {% assign post = include.post %}
-{% assign stem = post.image | split: '.' | first %}
+{% assign stem = post.image | split: '.' | first | downcase %}
 {% assign round = false %}{% assign dims = post.dimensions | strip %}{% if dims contains "Rond" or dims contains "Diam" or dims contains "diam" %}{% assign round = true %}{% endif %}{% assign d0 = dims | slice: 0 %}{% assign d1 = dims | slice: 1 %}{% if d0 == "O" and d1 >= "0" and d1 <= "9" %}{% assign round = true %}{% endif %}
 <article class="card">
   <a class="card-link" href="{{ site.baseurl }}{{ post.url }}" data-open-artwork="{{ post.slug }}">

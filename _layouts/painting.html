@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-{% assign stem = page.image | split: '.' | first %}
+{% assign stem = page.image | split: '.' | first | downcase %}
 {% assign round = false %}{% assign dims = page.dimensions | strip %}{% if dims contains "Rond" or dims contains "Diam" or dims contains "diam" %}{% assign round = true %}{% endif %}{% assign d0 = dims | slice: 0 %}{% assign d1 = dims | slice: 1 %}{% if d0 == "O" and d1 >= "0" and d1 <= "9" %}{% assign round = true %}{% endif %}
 <article class="painting-page">
   <figure class="painting-figure">

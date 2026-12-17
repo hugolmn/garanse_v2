@@ -156,11 +156,12 @@ module Garanse
         colors = tags & Garanse::COLORS
 
         image = data["image"].to_s.strip
-        stem = File.basename(image, File.extname(image))
+        orig_stem = File.basename(image, File.extname(image))
+        stem = orig_stem.downcase
         px = nil
         unless stem.empty?
           %w[.jpg .JPG .jpeg .JPEG .png .PNG].each do |ext|
-            px ||= Garanse.image_size(File.join(fullsize_dir, stem + ext))
+            px ||= Garanse.image_size(File.join(fullsize_dir, orig_stem + ext))
           end
         end
 

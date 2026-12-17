@@ -47,6 +47,24 @@ fi
 
 [ "$APPLY" = 1 ] && mkdir -p "$DEST/_posts" "$DEST/_expositions" "$DEST/assets/images/fullsize"
 rsync -a $DRY "$SRC/_posts/" "$DEST/_posts/"
+if [ "$APPLY" = 1 ]; then
+  # Repair front matter YAML quirks from v1 (tabs, "dimensions:O50"
+  # without space) in the synced copies only; v1 stays untouched.
+  python3 - "$DEST/_posts" <<'PYEOF'
+import re, sys
+from pathlib import Path
+keys = "layout|title|title_author|date|technique|dimensions|price|image|author|tags|statut|serie|detail_image|titre"
+for p in Path(sys.argv[1]).glob("*.m*"):
+    text = p.read_text(encoding="utf-8", errors="replace")
+    if not text.startswith("---"):
+        continue
+    head, sep, rest = text.partition("\n---")
+    fixed = head.replace("\t", "  ")
+    fixed = re.sub(rf"^({keys}):(?=\S)", r"\1: ", fixed, flags=re.M)
+    if fixed != head:
+        p.write_text(fixed + sep + rest, encoding="utf-8")
+PYEOF
+fi
 [ -d "$SRC/_expositions" ] && rsync -a $DRY "$SRC/_expositions/" "$DEST/_expositions/"
 if [ -d "$SRC/assets/images/fullsize" ]; then
   rsync -a $DRY "$SRC/assets/images/fullsize/" "$DEST/assets/images/fullsize/"
