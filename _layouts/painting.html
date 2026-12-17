@@ -20,7 +20,7 @@ layout: default
     <p class="meta">
       {{ page.technique | default: "Huile sur toile" }} ·
       {% if round %}{{ page.dimensions }} cm{% else %}{{ page.dimensions | replace: "x", "×" }} cm{% endif %}
-      {% if page.price and page.price > 0 %} · {{ page.price }} €{% else %} · <span class="status-sold">Vendue</span>{% endif %}
+      {% if page.price and page.price > 0 %} · {% if page.price >= 1000 %}{{ page.price | divided_by: 1000 }} {{ page.price | modulo: 1000 | prepend: "00" | slice: -3, 3 }} €{% else %}{{ page.price }} €{% endif %}{% else %} · <span class="status-sold">Vendue</span>{% endif %}
     </p>
     {% if page.price and page.price > 0 %}
     <p><a class="cta" href="mailto:{{ site.email }}?subject={{ "Renseignement — " | append: page.title | uri_escape }}&body={{ "Bonjour,%0A%0AJe me renseigne sur cette toile :%0A" | append: site.url | append: site.baseurl | append: page.url | uri_escape }}">Se renseigner / réserver cette toile</a></p>

@@ -19,7 +19,7 @@
       {% if post.title_author %}<span class="quote-author">— {{ post.title_author }}</span>{% endif %}
       <span class="meta">{{ post.technique | default: "Huile sur toile" }} ·
         {% if round %}{{ post.dimensions }} cm{% else %}{{ post.dimensions | replace: "x", "×" }} cm{% endif %}
-        {% if post.price and post.price > 0 %} · <span class="price">{{ post.price }} €</span>{% else %} <span class="badge sold">Vendue</span>{% endif %}
+        {% if post.price and post.price > 0 %} · <span class="price">{% if post.price >= 1000 %}{{ post.price | divided_by: 1000 }} {{ post.price | modulo: 1000 | prepend: "00" | slice: -3, 3 }} €{% else %}{{ post.price }} €{% endif %}</span>{% else %} <span class="badge sold">Vendue</span>{% endif %}
       </span>
     </span>
   </a>
