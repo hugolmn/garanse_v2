@@ -531,14 +531,6 @@
   });
   $("viewer-prev").addEventListener("click", function () { stepViewer(-1); });
   $("viewer-next").addEventListener("click", function () { stepViewer(1); });
-  grid.addEventListener("click", function (event) {
-    var link = event.target.closest("[data-open-artwork]");
-    if (!link || !state.items) return; // sans données : navigation normale
-    var index = state.filtered.findIndex(function (i) { return i.slug === link.dataset.openArtwork; });
-    if (index < 0) return;
-    event.preventDefault();
-    openViewer(index);
-  });
   document.addEventListener("keydown", function (event) {
     if (!viewer.hidden && event.key === "Tab") {
       var focusables = viewer.querySelectorAll(
