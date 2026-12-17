@@ -45,6 +45,7 @@ if [ "$APPLY" = 1 ] && [ "$REPLACE" = 1 ]; then
   rm -rf "$DEST/_expos_fragments"
 fi
 
+[ "$APPLY" = 1 ] && mkdir -p "$DEST/_posts" "$DEST/_expositions" "$DEST/assets/images/fullsize"
 rsync -a $DRY "$SRC/_posts/" "$DEST/_posts/"
 [ -d "$SRC/_expositions" ] && rsync -a $DRY "$SRC/_expositions/" "$DEST/_expositions/"
 if [ -d "$SRC/assets/images/fullsize" ]; then
