@@ -1,0 +1,27 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} — {{ site.title }}{% else %}{{ site.title }} — Peintures à l'huile sur toile{% endif %}</title>
+<meta name="description" content="{{ page.description | default: site.description | escape }}">
+{% if site.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{{ page.url }}">
+<meta property="og:type" content="{% if page.layout == 'painting' %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+<meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url }}">
+{% if page.image %}{% assign stem = page.image | split: '.' | first %}<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/images/720/{{ stem }}.jpg">{% endif %}
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css">
+<script>
+/* Direction visuelle : appliquée avant le premier rendu (pas de flash).
+   ?direction=N prime, sinon choix mémorisé, sinon direction 1.
+   Sélecteur retiré au cutover : ne garder que la direction choisie. */
+(function () {
+  var valid = ["1", "9", "11", "12", "14"];
+  var d = new URLSearchParams(location.search).get("direction");
+  if (!valid.includes(d)) {
+    try { d = localStorage.getItem("garanse-direction"); } catch (e) { d = null; }
+  }
+  if (!valid.includes(d)) d = "1";
+  document.documentElement.dataset.direction = d;
+})();
+</script>

@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{% assign stem = page.image | split: '.' | first %}
+{% assign round = false %}{% assign dims = page.dimensions | strip %}{% if dims contains "Rond" or dims contains "Diam" or dims contains "diam" %}{% assign round = true %}{% endif %}{% assign d0 = dims | slice: 0 %}{% assign d1 = dims | slice: 1 %}{% if d0 == "O" and d1 >= "0" and d1 <= "9" %}{% assign round = true %}{% endif %}
+<article class="painting-page">
+  <figure class="painting-figure">
+    <img class="painting-img{% if round %} is-round{% endif %}"
+         src="{{ site.baseurl }}/assets/images/720/{{ stem }}.jpg"
+         srcset="{{ site.baseurl }}/assets/images/480/{{ stem }}.jpg 480w,
+                 {{ site.baseurl }}/assets/images/720/{{ stem }}.jpg 720w,
+                 {{ site.baseurl }}/assets/images/1080/{{ stem }}.jpg 1080w"
+         sizes="(max-width: 767px) 100vw, 70vw"
+         alt="Peinture {{ page.technique | default: "Huile sur toile" | downcase }}, {{ page.dimensions }} cm"
+         fetchpriority="high">
+  </figure>
+  <div class="painting-fiche">
+    <blockquote class="quote">« {{ page.title }} »</blockquote>
+    {% if page.title_author %}<p class="quote-author">— {{ page.title_author }}</p>{% endif %}
+    <p class="meta">
+      {{ page.technique | default: "Huile sur toile" }} ·
+      {% if round %}{{ page.dimensions }} cm{% else %}{{ page.dimensions | replace: "x", "×" }} cm{% endif %}
+      {% if page.price and page.price > 0 %} · {{ page.price }} €{% else %} · <span class="status-sold">Vendue</span>{% endif %}
+    </p>
+    {% if page.price and page.price > 0 %}
+    <p><a class="cta" href="mailto:{{ site.email }}?subject={{ "Renseignement — " | append: page.title | uri_escape }}&body={{ "Bonjour,%0A%0AJe me renseigne sur cette toile :%0A" | append: site.url | append: site.baseurl | append: page.url | uri_escape }}">Se renseigner / réserver cette toile</a></p>
+    {% endif %}
+    <p><a href="{{ site.baseurl }}/">← Retour à la galerie</a></p>
+    {{ content }}
+  </div>
+</article>

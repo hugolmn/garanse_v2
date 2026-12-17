@@ -1,0 +1,13 @@
+---
+layout: none
+sitemap: false
+---
+{% if site.noindex %}# Phase de coexistence /v2 : ne pas indexer (le noindex est aussi
+# porté par chaque page). Au cutover, remplacer par l'autorisation
+# complète + la ligne Sitemap ci-dessous décommentée.
+User-agent: *
+Disallow: /
+{% else %}User-agent: *
+Allow: /
+Sitemap: {{ site.url }}{{ site.baseurl }}/sitemap.xml
+{% endif %}

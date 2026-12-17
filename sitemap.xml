@@ -1,0 +1,13 @@
+---
+layout: none
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for page in site.pages %}{% unless page.sitemap == false %}
+  <url><loc>{{ site.url }}{{ site.baseurl }}{{ page.url }}</loc></url>
+{% endunless %}{% endfor %}
+{% for post in site.posts %}
+  <url><loc>{{ site.url }}{{ site.baseurl }}{{ post.url }}</loc><lastmod>{{ post.date | date: "%Y-%m-%d" }}</lastmod></url>
+{% endfor %}
+</urlset>

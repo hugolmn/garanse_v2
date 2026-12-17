@@ -1,0 +1,82 @@
+---
+layout: default
+gallery: true
+description: "Galerie des peintures à l'huile sur toile de Garanse : filtrer par disponibilité, couleur, format et prix, ou rechercher une citation."
+---
+<section class="gallery-head">
+  <h1>Galerie</h1>
+  <p class="lede">Peintures à l'huile sur toile — chaque toile porte une citation.</p>
+</section>
+
+<div class="toolbar" id="toolbar">
+  <label class="search">
+    <span class="visually-hidden">Rechercher une toile, une citation, un auteur</span>
+    <input type="search" id="search-input" placeholder="Rechercher…" autocomplete="off">
+  </label>
+  <button type="button" id="filters-open" class="toolbar-btn" aria-expanded="false" aria-controls="filters-panel">
+    Filtres<span id="filters-count"></span>
+  </button>
+  <div class="filters-desktop" id="filters-desktop" aria-label="Filtres"></div>
+  <div class="view-toggle" role="group" aria-label="Mode d'affichage">
+    <button type="button" id="view-grid" aria-pressed="true">Grille</button>
+    <button type="button" id="view-slideshow" aria-pressed="false">Diaporama</button>
+  </div>
+</div>
+
+<div class="filters-sheet" id="filters-sheet" hidden>
+  <div class="filters-scrim" data-close-filters></div>
+  <div class="filters-panel" id="filters-panel" role="dialog" aria-modal="true" aria-label="Filtres">
+    <div class="filters-panel-head">
+      <strong>Filtres</strong>
+      <button type="button" class="toolbar-btn" data-close-filters aria-label="Fermer les filtres">✕</button>
+    </div>
+    <div id="filters-mobile"></div>
+    <div class="filters-panel-foot">
+      <button type="button" id="filters-reset" class="toolbar-btn">Réinitialiser</button>
+      <button type="button" id="filters-apply" class="toolbar-btn primary" data-close-filters>Voir les toiles</button>
+    </div>
+  </div>
+</div>
+
+<p class="counter" id="counter" aria-live="polite"></p>
+
+<section id="results">
+  <div class="grid" id="gallery-grid">
+    {% for post in site.posts limit: 16 %}
+      {% include artwork-card.html post=post eager=forloop.first %}
+    {% endfor %}
+  </div>
+  <p class="empty-state" id="empty-state" hidden>Aucune toile ne correspond à ces critères.
+    <button type="button" id="empty-reset" class="toolbar-btn">Réinitialiser les filtres</button>
+  </p>
+  <div id="scroll-sentinel" aria-hidden="true"></div>
+  <p class="more-wrap"><button type="button" id="more-btn" class="toolbar-btn" hidden>Voir plus d'œuvres</button></p>
+  <noscript>
+    <p>La recherche et les filtres demandent JavaScript.
+       <a href="{{ site.baseurl }}/galerie/toutes/">Voir toutes les toiles</a>.</p>
+  </noscript>
+</section>
+
+<section id="slideshow" class="slideshow" hidden aria-label="Diaporama">
+  <div class="slideshow-stage" data-swipe>
+    <img id="slideshow-img" alt="">
+  </div>
+  <div class="slideshow-fiche" id="slideshow-fiche"></div>
+  <div class="slideshow-controls">
+    <button type="button" id="slideshow-prev" aria-label="Toile précédente">←</button>
+    <span id="slideshow-counter" aria-live="polite"></span>
+    <button type="button" id="slideshow-next" aria-label="Toile suivante">→</button>
+  </div>
+</section>
+
+<div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-label="Toile en plein écran">
+  <button type="button" id="viewer-close" class="viewer-close" aria-label="Fermer">✕</button>
+  <button type="button" id="viewer-prev" class="viewer-nav prev" aria-label="Toile précédente">←</button>
+  <div class="viewer-stage" data-swipe>
+    <img id="viewer-img" alt="">
+  </div>
+  <div class="viewer-fiche" id="viewer-fiche"></div>
+  <button type="button" id="viewer-next" class="viewer-nav next" aria-label="Toile suivante">→</button>
+</div>
+
+<button type="button" id="back-top" class="back-top" hidden aria-label="Retour en haut">↑</button>

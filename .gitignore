@@ -1,0 +1,11 @@
+_site/
+.jekyll-cache/
+.jekyll-metadata
+vendor/bundle/
+.bundle/
+# Déclinaisons d'images générées au build (jamais commitées dans la source)
+assets/images/240/
+assets/images/360/
+assets/images/480/
+assets/images/720/
+assets/images/1080/

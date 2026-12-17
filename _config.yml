@@ -1,0 +1,46 @@
+# Garanse v2 — source Jekyll (repo hugolmn/garanse_v2)
+# Phase de coexistence : déployé sous garanse.github.io/v2, en noindex.
+# Au cutover : baseurl "" et noindex false (voir README).
+
+title: Garanse
+description: "Peintures à l'huile sur toile de Garanse, artiste autodidacte — peinture intuitive, atelier à Cangey (Indre-et-Loire)."
+url: "https://garanse.github.io"
+baseurl: "/v2"
+lang: fr
+
+# Coexistence v1/v2 : ne pas indexer la v2 tant qu'elle vit sous /v2.
+noindex: true
+
+email: annegaranse@gmail.com
+instagram: annegaranse
+
+# URLs des toiles inchangées par rapport à la v1.
+permalink: /:year/:month/:day/:title/
+
+collections:
+  expositions:
+    output: false
+  # Planning expos annuel synchronisé au build depuis expos/YYYY.md (v1).
+  expos_fragments:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: painting
+
+# Tailles d'images générées au build (schéma d'URLs actuel conservé :
+# /assets/images/<taille>/<IMAGE>.jpg).
+image_sizes: [240, 360, 480, 720, 1080]
+
+exclude:
+  - README.md
+  - scripts
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - .github
+  - _v1
+  - patches

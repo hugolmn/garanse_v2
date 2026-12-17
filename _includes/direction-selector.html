@@ -1,0 +1,16 @@
+{% comment %}
+Sélecteur de direction visuelle — phase de relecture sous /v2 uniquement.
+À retirer au cutover (garder la direction choisie comme défaut dans head.html).
+{% endcomment %}
+<div class="direction-selector">
+  <button type="button" class="direction-toggle" aria-expanded="false" aria-controls="direction-list">
+    Version <span class="direction-current">1</span>
+  </button>
+  <div id="direction-list" class="direction-list" hidden role="group" aria-label="Choisir une version visuelle">
+    <button type="button" data-set-direction="1">1 · White Cube</button>
+    <button type="button" data-set-direction="9">9 · Éditoriale</button>
+    <button type="button" data-set-direction="11">11 · Frise</button>
+    <button type="button" data-set-direction="12">12 · Cartels</button>
+    <button type="button" data-set-direction="14">14 · Mosaïque</button>
+  </div>
+</div>

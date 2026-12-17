@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Redirection — {{ site.title }}</title>
+{% if site.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{{ page.redirect_to }}">
+<meta http-equiv="refresh" content="0;url={{ site.baseurl }}{{ page.redirect_to }}">
+</head>
+<body>
+<p>Cette page a déménagé : <a href="{{ site.baseurl }}{{ page.redirect_to }}">continuer</a>.</p>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr" data-direction="1">
+<head>
+{% include head.html %}
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+{% include navigation.html %}
+<main id="contenu">
+{{ content }}
+</main>
+{% include footer.html %}
+{% include direction-selector.html %}
+<script src="{{ site.baseurl }}/assets/js/direction.js" defer></script>
+{% if page.gallery %}<script src="{{ site.baseurl }}/assets/js/gallery.js" defer></script>{% endif %}
+</body>
+</html>

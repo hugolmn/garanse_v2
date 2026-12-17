@@ -1,0 +1,13 @@
+---
+layout: painting
+title: "La mer n'est que mouvement et amour; c'est l'infini vivant."
+title_author: Jules Verne
+date: 2026-11-24
+technique: Huile sur toile
+dimensions: 60x60
+price: 650
+image: 20261124-60X60.JPG
+author: Garanse
+tags: [Bleu, Blanc]
+---
+<!-- Post d'exemple du squelette v2 (schéma réel, image placeholder). -->

@@ -1,0 +1,22 @@
+---
+layout: page
+title: Toutes les toiles
+permalink: /galerie/toutes/
+description: "Liste complète des toiles de Garanse, par année."
+---
+<p>Liste complète, de la plus récente à la plus ancienne.
+   <a href="{{ site.baseurl }}/">Retour à la galerie filtrable</a>.</p>
+{% assign by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in by_year %}
+<h2>{{ year.name }}</h2>
+<ul class="all-works">
+  {% for post in year.items %}
+  <li>
+    <a href="{{ site.baseurl }}{{ post.url }}">« {{ post.title }} »</a>
+    {% if post.title_author %} — {{ post.title_author }}{% endif %}
+    · {{ post.dimensions }} cm
+    {% if post.price and post.price > 0 %} · {{ post.price }} €{% else %} · Vendue{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endfor %}

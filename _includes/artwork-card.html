@@ -1,0 +1,26 @@
+{% assign post = include.post %}
+{% assign stem = post.image | split: '.' | first %}
+{% assign round = false %}{% assign dims = post.dimensions | strip %}{% if dims contains "Rond" or dims contains "Diam" or dims contains "diam" %}{% assign round = true %}{% endif %}{% assign d0 = dims | slice: 0 %}{% assign d1 = dims | slice: 1 %}{% if d0 == "O" and d1 >= "0" and d1 <= "9" %}{% assign round = true %}{% endif %}
+<article class="card">
+  <a class="card-link" href="{{ site.baseurl }}{{ post.url }}" data-open-artwork="{{ post.slug }}">
+    <span class="card-frame">
+      <img class="card-img{% if round %} is-round{% endif %}"
+           src="{{ site.baseurl }}/assets/images/480/{{ stem }}.jpg"
+           srcset="{{ site.baseurl }}/assets/images/240/{{ stem }}.jpg 240w,
+                   {{ site.baseurl }}/assets/images/360/{{ stem }}.jpg 360w,
+                   {{ site.baseurl }}/assets/images/480/{{ stem }}.jpg 480w,
+                   {{ site.baseurl }}/assets/images/720/{{ stem }}.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture {{ post.technique | default: "Huile sur toile" | downcase }}, {{ post.dimensions }} cm"
+           {% if include.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« {{ post.title }} »</span>
+      {% if post.title_author %}<span class="quote-author">— {{ post.title_author }}</span>{% endif %}
+      <span class="meta">{{ post.technique | default: "Huile sur toile" }} ·
+        {% if round %}{{ post.dimensions }} cm{% else %}{{ post.dimensions | replace: "x", "×" }} cm{% endif %}
+        {% if post.price and post.price > 0 %} · {{ post.price }} €{% else %} · <span class="status-sold">Vendue</span>{% endif %}
+      </span>
+    </span>
+  </a>
+</article>
