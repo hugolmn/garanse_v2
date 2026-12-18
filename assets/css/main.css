@@ -520,3 +520,7 @@ html { scrollbar-gutter: stable; }
 .card-caption { display: flex; flex-direction: column; flex: 1; }
 .card-caption .meta { margin-top: auto; }
 .autres-grid { touch-action: pan-x pan-y; }
+@media (max-width: 899px) {
+  .autres-grid { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }
+  .autres-grid .autre { flex: none; }
+}
