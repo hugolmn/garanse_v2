@@ -9,7 +9,7 @@ description: "Atelier de lâcher-prise de Garanse à Cangey : peinture intuitive
      tarifs 55 € solo / 50 € duo confirmés. Photo DSC_1099 de la v1
      non reprise (image hors synchro fullsize) — à rajouter si voulu. -->
 
-<img class="hero-img" src="{{ site.baseurl }}/assets/images/720/20261125-70x100.jpg" alt="Peinture à l'huile sur toile de Garanse, tons violets et bleus">
+<img class="hero-img" src="{{ site.baseurl }}/assets/images/1080/dsc_0243.jpg" alt="Atelier de peinture chez Garanse">
 
 Vous avez envie de vivre une nouvelle expérience ? D'exprimer vos
 émotions en couleur ? De prendre du temps pour vous ?
@@ -47,5 +47,7 @@ ou appelez le 06 63 77 80 84.
 > exprimer mon bien-être depuis !
 >
 > — Marie-Paule Lebourgeois
+
+<img class="hero-img" src="{{ site.baseurl }}/assets/images/1080/dsc_1099.jpg" alt="Atelier de lâcher-prise chez Garanse" loading="lazy">
 
 <p class="atelier-cta"><a class="cta" href="mailto:{{ site.email }}?subject=Atelier%20de%20l%C3%A2cher-prise%20—%20r%C3%A9servation">Réserver un atelier</a></p>
