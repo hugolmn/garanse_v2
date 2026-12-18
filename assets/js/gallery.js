@@ -605,6 +605,7 @@
         wheelToZoom: true, pinchToClose: true, closeOnVerticalDrag: true,
         allowPanToNext: false
       });
+      pswp.on("preventDragEvent", function (e) { e.preventDefault(); });
       pswp.on("change", function () {
         state.viewerIndex = pswp.currIndex;
         var it = state.filtered[pswp.currIndex];

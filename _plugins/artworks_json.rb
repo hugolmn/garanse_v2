@@ -180,8 +180,9 @@ module Garanse
         stem = orig_stem.downcase
         px = nil
         unless stem.empty?
-          %w[.jpg .JPG .jpeg .JPEG .png .PNG].each do |ext|
-            px ||= Garanse.image_size(File.join(fullsize_dir, orig_stem + ext))
+          Dir.glob(File.join(fullsize_dir, "*")).each do |path|
+            base = File.basename(path, File.extname(path))
+            px ||= Garanse.image_size(path) if base.downcase == stem
           end
         end
 
