@@ -33,6 +33,6 @@ Pour vous renseigner sur une toile, le plus simple est le bouton
 pré-rempli avec son lien.
 
 <div class="map-wrap">
-<iframe title="Carte : atelier Garanse, 21 rue de Monteaux, 37530 Cangey" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=0.99%2C47.43%2C1.13%2C47.51&amp;layer=mapnik&amp;marker=47.46811925335857%2C1.0620689392089844"></iframe>
+<iframe title="Carte : atelier Garanse, 21 rue de Monteaux, 37530 Cangey" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-2.6%2C45.7%2C4.6%2C49.4&amp;layer=mapnik&amp;marker=47.46811925335857%2C1.0620689392089844"></iframe>
 </div>
-<p class="meta"><a href="https://www.openstreetmap.org/?mlat=47.469&amp;mlon=1.066#map=13/47.469/1.066">Afficher une carte plus grande</a></p>
+<p class="meta"><a href="https://www.openstreetmap.org/?mlat=47.469&amp;mlon=1.066#map=7/47.469/1.066">Afficher une carte plus grande</a></p>
