@@ -11,7 +11,7 @@
 </main>
 {% include footer.html %}
 {% include direction-selector.html %}
-<script src="{{ site.baseurl }}/assets/js/direction.js" defer></script>
-{% if page.gallery %}<script src="{{ site.baseurl }}/assets/js/gallery.js" defer></script>{% endif %}
+<script src="{{ site.baseurl }}/assets/js/direction.js?v={{ site.time | date: "%s" }}" defer></script>
+{% if page.gallery %}<script src="{{ site.baseurl }}/assets/js/gallery.js?v={{ site.time | date: "%s" }}" defer></script>{% endif %}
 </body>
 </html>
