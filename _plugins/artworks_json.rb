@@ -104,6 +104,7 @@ module Garanse
       end
       return nil unless head.start_with?("\xFF\xD8".b)
 
+      orientation = nil
       f.rewind
       f.read(2)
       loop do
@@ -118,10 +119,29 @@ module Garanse
         len = f.read(2)&.unpack1("n")
         return nil if len.nil? || len < 2
 
+        if marker == 0xE1 # APP1 : orientation EXIF éventuelle
+          data = f.read(len - 2)
+          if data && data.start_with?("Exif\x00\x00".b)
+            tiff = data[6..]
+            endian = tiff[0, 2] == "II".b ? "v" : "n"
+            ifd_off = tiff[4, 4].unpack1(endian == "v" ? "V" : "N")
+            count = tiff[ifd_off, 2].unpack1(endian)
+            count.times do |i|
+              entry = tiff[ifd_off + 2 + i * 12, 12]
+              next unless entry && entry[0, 2].unpack1(endian) == 0x0112
+
+              orientation = entry[8, 2].unpack1(endian)
+              break
+            end
+          end
+          next
+        end
         if (0xC0..0xCF).cover?(marker) && ![0xC4, 0xC8, 0xCC].include?(marker)
           data = f.read(5)
           h, w = data[1, 4].unpack("nn")
-          return [w, h]
+          # Orientations 5-8 : image tournée de 90°, ratio inversé
+          # (les déclinaisons sont générées après exif_transpose).
+          return (5..8).cover?(orientation) ? [h, w] : [w, h]
         end
         f.seek(len - 2, IO::SEEK_CUR)
       end
