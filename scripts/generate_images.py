@@ -12,7 +12,7 @@ depuis les originaux de assets/images/fullsize/.
 Usage :
     python3 scripts/generate_images.py [--src assets/images/fullsize]
                                        [--dest _site/assets/images]
-                                       [--sizes 240,360,480,720,1080]
+                                       [--sizes 240,360,480,720,1080,1600]
 """
 import argparse
 import sys
@@ -27,7 +27,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--src", default="assets/images/fullsize")
     ap.add_argument("--dest", default="_site/assets/images")
-    ap.add_argument("--sizes", default="240,360,480,720,1080")
+    ap.add_argument("--sizes", default="240,360,480,720,1080,1600")
     ap.add_argument("--quality", type=int, default=82)
     args = ap.parse_args()
 

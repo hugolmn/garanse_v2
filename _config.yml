@@ -33,7 +33,7 @@ defaults:
 
 # Tailles d'images générées au build (schéma d'URLs actuel conservé :
 # /assets/images/<taille>/<IMAGE>.jpg).
-image_sizes: [240, 360, 480, 720, 1080]
+image_sizes: [240, 360, 480, 720, 1080, 1600]
 
 exclude:
   - README.md
