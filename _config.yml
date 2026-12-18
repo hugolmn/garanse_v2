@@ -15,7 +15,7 @@ email: annegaranse@gmail.com
 instagram: annegaranse
 
 # URLs des toiles inchangées par rapport à la v1.
-permalink: /:year/:month/:day/:title/
+permalink: /toiles/:title/
 
 collections:
   expositions:
