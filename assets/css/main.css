@@ -511,3 +511,5 @@ html { scrollbar-gutter: stable; }
   .autres-grid { display: flex; overflow-x: auto; gap: .5rem; padding-bottom: .4rem; }
   .autres-grid .autre { flex: 0 0 30%; }
 }
+.autre img { aspect-ratio: auto; height: auto; object-fit: contain; display: block; }
+.autres-grid { align-items: start; }
