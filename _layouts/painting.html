@@ -40,3 +40,13 @@ layout: default
     </nav>
   </div>
 </article>
+<script>
+/* Arrivée directe sur l'URL d'une toile : ouvrir la visionneuse
+   exactement comme un tap dans la galerie (le contenu statique
+   ci-dessus reste servi aux robots et sans JS). */
+(function () {
+  var params = new URLSearchParams(location.search);
+  params.set("oeuvre", "{{ page.slug }}");
+  location.replace("{{ site.baseurl }}/?" + params.toString());
+})();
+</script>
