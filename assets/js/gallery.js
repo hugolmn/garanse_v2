@@ -453,6 +453,7 @@
       if (full.complete && full.naturalWidth) img.src = full.src;
     });
     preload(i - 2); preload(i + 2);
+    if (item && item.images["1600"]) { var big = new Image(); big.src = item.images["1600"]; }
     var item = state.filtered[i];
     if (item && !viewer.hidden) {
       // URL réelle de la toile, sans rechargement : partage direct,
