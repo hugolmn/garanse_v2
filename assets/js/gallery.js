@@ -575,7 +575,14 @@
       });
       var pswp = new mod.default({
         dataSource: dataSource, index: state.viewerIndex,
-        bgOpacity: 1, showHideAnimationType: "fade",
+        bgOpacity: 1, showHideAnimationType: "zoom",
+        showAnimationDuration: 320, hideAnimationDuration: 260,
+        getThumbBoundsFn: function () {
+          var img = currentImg();
+          if (!img) return null;
+          var r = img.getBoundingClientRect();
+          return { x: r.left, y: r.top + window.scrollY, w: r.width };
+        },
         wheelToZoom: true, pinchToClose: true, closeOnVerticalDrag: true,
         allowPanToNext: false
       });
