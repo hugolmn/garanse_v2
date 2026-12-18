@@ -19,7 +19,7 @@
                    {{ site.baseurl }}/assets/images/480/{{ stem }}.jpg 480w,
                    {{ site.baseurl }}/assets/images/720/{{ stem }}.jpg 720w"
            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-           width="{{ cw | times: 10 }}" height="{{ ch | times: 10 }}"
+           width="{{ ch | times: 10 }}" height="{{ cw | times: 10 }}"
            alt="« {{ post.title | escape }} »{% if post.title_author %} — {{ post.title_author | escape }}{% endif %}, peinture {{ post.technique | default: "Huile sur toile" | downcase }}, {{ post.dimensions }} cm"
            {% if include.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
       </picture>
