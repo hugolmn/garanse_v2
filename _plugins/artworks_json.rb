@@ -218,8 +218,7 @@ module Garanse
           "pxW" => px && px[0],
           "pxH" => px && px[1],
           "images" => images,
-          "alt" => "Peinture #{(data['technique'] || 'à l’huile sur toile').to_s.downcase}, " \
-                   "#{dim_label}#{colors.empty? ? '' : ", tons #{colors.join(' et ')}"}"
+          "alt" => "« #{data['title']} » — #{data['title_author']}, peinture #{(data['technique'] || 'huile sur toile').to_s.downcase}, #{dim_label}",
         }
         item["searchText"] = Garanse.search_normalize(
           [item["quote"], item["quoteAuthor"], item["medium"], colors.join(" "),

@@ -20,15 +20,14 @@
                    {{ site.baseurl }}/assets/images/720/{{ stem }}.jpg 720w"
            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
            width="{{ cw | times: 10 }}" height="{{ ch | times: 10 }}"
-           alt="Peinture {{ post.technique | default: "Huile sur toile" | downcase }}, {{ post.dimensions }} cm"
+           alt="« {{ post.title | escape }} »{% if post.title_author %} — {{ post.title_author | escape }}{% endif %}, peinture {{ post.technique | default: "Huile sur toile" | downcase }}, {{ post.dimensions }} cm"
            {% if include.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
       </picture>
     </span>
     <span class="card-caption">
       <span class="quote">« {{ post.title }} »</span>
       {% if post.title_author %}<span class="quote-author">— {{ post.title_author }}</span>{% endif %}
-      <span class="meta">{{ post.technique | default: "Huile sur toile" }} ·
-        {% if round %}{{ post.dimensions }} cm{% else %}{{ post.dimensions | replace: "x", "×" }} cm{% endif %}
+      <span class="meta">{% if round %}{{ post.dimensions }} cm{% else %}{{ post.dimensions | replace: "x", "×" }} cm{% endif %}
         {% if post.price and post.price > 0 %} · <span class="price">{% if post.price >= 1000 %}{{ post.price | divided_by: 1000 }} {{ post.price | modulo: 1000 | prepend: "00" | slice: -3, 3 }} €{% else %}{{ post.price }} €{% endif %}</span>{% else %} <span class="badge sold">Vendue</span>{% endif %}
       </span>
     </span>

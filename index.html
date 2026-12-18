@@ -32,7 +32,7 @@ description: "Galerie des peintures à l'huile sur toile de Garanse : filtrer pa
   <div class="filters-panel" id="filters-panel" role="dialog" aria-modal="true" aria-label="Filtres">
     <div class="filters-panel-head">
       <strong>Filtres</strong>
-      <button type="button" class="toolbar-btn" data-close-filters aria-label="Fermer les filtres">✕</button>
+      <button type="button" class="toolbar-btn" data-close-filters aria-label="Fermer les filtres"><span aria-hidden="true">✕</span></button>
     </div>
     <div id="filters-mobile"></div>
     <div class="filters-panel-foot">
@@ -44,7 +44,7 @@ description: "Galerie des peintures à l'huile sur toile de Garanse : filtrer pa
 
 <section id="results">
   <div class="grid" id="gallery-grid">
-    {% for post in site.posts limit: 16 %}
+    {% for post in site.posts limit: 12 %}
       {% if forloop.index <= 4 %}{% include artwork-card.html post=post eager=true %}{% else %}{% include artwork-card.html post=post %}{% endif %}
     {% endfor %}
   </div>
@@ -64,10 +64,10 @@ description: "Galerie des peintures à l'huile sur toile de Garanse : filtrer pa
   <div class="viewer-top">
     <span class="viewer-brand">Garanse</span>
     <span class="viewer-top-actions">
-      <button type="button" id="viewer-prev" class="viewer-arrow" aria-label="Toile précédente">←</button>
+      <button type="button" id="viewer-prev" class="viewer-arrow" aria-label="Toile précédente"><span aria-hidden="true">←</span></button>
       <span id="viewer-counter" aria-live="polite"></span>
-      <button type="button" id="viewer-next" class="viewer-arrow" aria-label="Toile suivante">→</button>
-      <button type="button" id="viewer-close" aria-label="Fermer">✕</button>
+      <button type="button" id="viewer-next" class="viewer-arrow" aria-label="Toile suivante"><span aria-hidden="true">→</span></button>
+      <button type="button" id="viewer-close" aria-label="Fermer"><span aria-hidden="true">✕</span></button>
     </span>
   </div>
   <p class="viewer-hint" id="viewer-hint" hidden>← Glissez pour changer de toile →</p>
@@ -76,4 +76,4 @@ description: "Galerie des peintures à l'huile sur toile de Garanse : filtrer pa
   </div>
 </div>
 
-<button type="button" id="back-top" class="back-top" hidden aria-label="Retour en haut">↑</button>
+<button type="button" id="back-top" class="back-top" hidden aria-label="Retour en haut"><span aria-hidden="true">↑</span></button>
