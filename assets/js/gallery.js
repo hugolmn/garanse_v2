@@ -576,7 +576,8 @@
       var pswp = new mod.default({
         dataSource: dataSource, index: state.viewerIndex,
         bgOpacity: 1, showHideAnimationType: "fade",
-        wheelToZoom: true, pinchToClose: true, closeOnVerticalDrag: true
+        wheelToZoom: true, pinchToClose: true, closeOnVerticalDrag: true,
+        allowPanToNext: false
       });
       pswp.on("change", function () {
         state.viewerIndex = pswp.currIndex;
