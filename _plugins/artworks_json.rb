@@ -17,7 +17,7 @@ module Garanse
   # Rose Marron Gris Violet Blanc Noir (+ variantes minuscules normalisées).
   # "Marines" (50 posts) est un thème, pas une couleur : ignoré comme
   # facette, reste cherchable via searchText.
-  COLORS = %w[blanc noir gris marron rouge orange jaune vert bleu violet rose].freeze
+  COLORS = %w[blanc noir gris marron rouge orange jaune vert bleu violet rose marines].freeze
 
   module_function
 
