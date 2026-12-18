@@ -31,7 +31,7 @@ layout: default
     </div>
     {% endif %}
     {% if page.price and page.price > 0 %}
-    <p><a class="cta" href="mailto:{{ site.email }}?subject={{ "Renseignement — " | append: page.title | uri_escape }}&body={{ "Bonjour,%0A%0AJe me renseigne sur cette toile :%0A" | append: site.url | append: site.baseurl | append: page.url | uri_escape }}">Se renseigner / réserver cette toile</a></p>
+    <p><a class="cta" href="mailto:{{ site.email }}?subject={{ "Renseignement — " | append: page.title | uri_escape }}&body={{ "Bonjour,%0A%0AJe me renseigne sur cette toile :%0A" | append: site.url | append: site.baseurl | append: page.url | uri_escape }}">Réserver cette toile</a></p>
     {% endif %}
     <nav class="painting-nav" aria-label="Toiles précédente et suivante">
       {% if page.next %}<a href="{{ site.baseurl }}{{ page.next.url }}">← Toile plus récente</a>{% endif %}
