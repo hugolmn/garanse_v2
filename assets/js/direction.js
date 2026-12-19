@@ -71,7 +71,10 @@
       nav.style.pointerEvents = p > 0.5 ? "none" : "";
     }
     document.body.classList.toggle("scrolled", p > 0.85);
-    if (toolbar) toolbar.classList.toggle("compact", p > 0.85);
+    if (toolbar) {
+      toolbar.classList.toggle("compact", p > 0.85);
+      toolbar.style.maxHeight = (150 - p * 74) + "px";
+    }
   }
   window.addEventListener("scroll", function () {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
